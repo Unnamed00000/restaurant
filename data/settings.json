@@ -1,9 +1,9 @@
 {
   "currency": "RUB",
-  "language": "ka",
-  "restaurantName": "Adam'S Resto",
+  "language": "ru",
+  "restaurantName": "Pankisi",
   "welcomeText": "Добро пожаловать! Выберите любимые блюда, а официант подтвердит заказ.",
-  "backgroundColor": "#fbfaf7",
+  "backgroundColor": "#d60000",
   "backgroundImage": "",
   "adminUser": "admin",
   "adminPassword": "1234"
