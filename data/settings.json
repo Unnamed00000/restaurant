@@ -1,0 +1,10 @@
+{
+  "currency": "RUB",
+  "language": "ka",
+  "restaurantName": "Adam'S Resto",
+  "welcomeText": "Добро пожаловать! Выберите любимые блюда, а официант подтвердит заказ.",
+  "backgroundColor": "#fbfaf7",
+  "backgroundImage": "",
+  "adminUser": "admin",
+  "adminPassword": "1234"
+}

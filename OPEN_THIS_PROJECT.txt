@@ -1,0 +1,20 @@
+Double-click start-site.cmd to run the project.
+
+Do not open files from the public folder directly.
+
+Use these browser links after start-site.cmd is running:
+
+Client menu:
+http://127.0.0.1:3002/menu?table=1
+
+Admin:
+http://127.0.0.1:3002/admin.html
+
+Waiter:
+http://127.0.0.1:3002/waiter.html
+
+Kitchen:
+http://127.0.0.1:3002/kitchen.html
+
+QR codes:
+http://127.0.0.1:3002/qr.html

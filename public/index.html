@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR меню ресторана</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a id="restaurantBrand" class="brand" href="/menu?table=1">Resto QR</a>
+      <div class="guest-actions">
+        <span class="guest-badge" data-i18n="menu">Меню</span>
+        <a class="admin-entry" href="/login.html?next=/admin.html" data-i18n="admin">Админ</a>
+      </div>
+    </header>
+
+    <main class="menu-shell">
+      <section class="table-band">
+        <div>
+          <p class="eyebrow" data-i18n="digitalMenu">Цифровое меню</p>
+          <h1 id="tableTitle">Стол</h1>
+          <p id="welcomeText" class="welcome-text"></p>
+        </div>
+        <label>
+          <span data-i18n="table">Стол</span>
+          <select id="tableSelect"></select>
+        </label>
+      </section>
+
+      <section class="content-grid">
+        <div>
+          <div class="category-tabs" id="categoryTabs"></div>
+          <div class="menu-list" id="menuList"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="cart-heading">
+            <h2 data-i18n="cart">Корзина</h2>
+            <span id="cartCount">0</span>
+          </div>
+          <div id="cartItems" class="cart-items empty">Добавьте блюда из меню</div>
+          <div class="cart-total">
+            <span data-i18n="total">Итого</span>
+            <strong id="cartTotal">0 €</strong>
+          </div>
+          <button id="submitOrder" class="primary-btn" data-i18n="sendOrder" disabled>Отправить заказ</button>
+          <p id="orderMessage" class="message"></p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/i18n.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

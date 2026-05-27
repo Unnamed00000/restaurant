@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админ меню</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/menu?table=1">Resto QR</a>
+      <nav>
+        <a href="/menu?table=1" data-i18n="menu">Меню</a>
+        <a href="/qr.html" data-i18n="qrTables">QR столы</a>
+        <a href="/waiter.html" data-i18n="waiter">Официант</a>
+        <a href="/kitchen.html" data-i18n="kitchen">Кухня</a>
+        <a href="/admin.html" data-i18n="admin">Админ</a>
+        <button class="nav-button" type="button" onclick="logoutAdmin()">Выйти</button>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <section class="table-band">
+        <div>
+          <p class="eyebrow" data-i18n="siteManagement">Управление сайтом</p>
+          <h1 data-i18n="adminMenu">Админ меню</h1>
+        </div>
+        <a class="primary-link" href="/menu?table=1" data-i18n="openMenu">Открыть меню</a>
+      </section>
+
+      <section class="admin-grid">
+        <div>
+          <section class="admin-form settings-panel">
+            <h2 data-i18n="restaurantSettings">Настройки ресторана</h2>
+            <label>
+              <span data-i18n="language">Язык</span>
+              <select id="languageSelect">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+                <option value="da">Dansk</option>
+                <option value="ka">ქართული</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="currency">Валюта</span>
+              <select id="currencySelect">
+                <option value="EUR">Евро (€)</option>
+                <option value="USD">Доллар ($)</option>
+                <option value="RUB">Рубль (₽)</option>
+                <option value="GEL">Лари (₾)</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="restaurantName">Название ресторана</span>
+              <input id="restaurantName" placeholder="Например: Bella Pizza" />
+            </label>
+            <label>
+              <span data-i18n="guestGreeting">Приветствие гостя</span>
+              <textarea id="welcomeText" rows="3" placeholder="Текст, который клиент увидит в меню"></textarea>
+            </label>
+            <label>
+              <span data-i18n="backgroundColor">Цвет фона</span>
+              <input id="backgroundColor" type="color" value="#fbfaf7" />
+            </label>
+            <label>
+              <span data-i18n="backgroundPhoto">Фото на фон</span>
+              <input id="backgroundImage" type="file" accept="image/*" />
+            </label>
+            <div id="backgroundPreview" class="image-preview small-preview" data-i18n="noBgPhoto">Нет фоновой фотографии</div>
+            <button id="clearBackgroundImage" class="secondary-btn" type="button" data-i18n="clearBgPhoto">Убрать фото фона</button>
+            <button id="saveSettings" class="primary-btn" type="button" data-i18n="saveSettings">Сохранить настройки</button>
+            <p id="settingsMessage" class="message"></p>
+          </section>
+
+          <section class="admin-form settings-panel">
+            <h2>Доступ админа</h2>
+            <label>
+              Логин админа
+              <input id="adminUser" autocomplete="username" />
+            </label>
+            <label>
+              Новый пароль
+              <input id="adminPassword" type="password" autocomplete="new-password" />
+            </label>
+            <button id="saveAccess" class="primary-btn" type="button">Сохранить доступ</button>
+            <p id="accessMessage" class="message"></p>
+          </section>
+
+          <form id="dishForm" class="admin-form">
+            <h2 id="formTitle" data-i18n="newDish">Новое блюдо</h2>
+            <input id="dishId" type="hidden" />
+
+            <label>
+              <span data-i18n="dishName">Название блюда</span>
+              <input id="dishName" required placeholder="Например: Маргарита" />
+            </label>
+
+            <label>
+              <span data-i18n="category">Категория</span>
+              <select id="dishCategory" required>
+                <option value="" data-i18n="chooseCategory">Выберите категорию</option>
+                <option value="Закуски">Закуски</option>
+                <option value="Салаты">Салаты</option>
+                <option value="Супы">Супы</option>
+                <option value="Пицца">Пицца</option>
+                <option value="Паста">Паста</option>
+                <option value="Бургеры">Бургеры</option>
+                <option value="Суши и роллы">Суши и роллы</option>
+                <option value="Горячее">Горячее</option>
+                <option value="Гриль">Гриль</option>
+                <option value="Рыба и морепродукты">Рыба и морепродукты</option>
+                <option value="Гарниры">Гарниры</option>
+                <option value="Соусы">Соусы</option>
+                <option value="Десерты">Десерты</option>
+                <option value="Завтраки">Завтраки</option>
+                <option value="Детское меню">Детское меню</option>
+                <option value="Напитки">Напитки</option>
+                <option value="Кофе и чай">Кофе и чай</option>
+                <option value="Алкоголь">Алкоголь</option>
+                <option value="Вино">Вино</option>
+                <option value="Коктейли">Коктейли</option>
+                <option value="Комбо">Комбо</option>
+                <option value="Сезонное меню">Сезонное меню</option>
+                <option value="Спецпредложения">Спецпредложения</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="price">Цена</span>
+              <input id="dishPrice" required type="number" min="0" step="0.01" placeholder="12" />
+            </label>
+
+            <label>
+              <span data-i18n="description">Описание</span>
+              <textarea id="dishDesc" rows="4" placeholder="Состав, вкус, размер порции"></textarea>
+            </label>
+
+            <label>
+              <span data-i18n="buttonText">Текст кнопки</span>
+              <input id="buttonLabel" placeholder="Добавить" />
+            </label>
+
+            <label>
+              <span data-i18n="photo">Фотография</span>
+              <input id="dishImage" type="file" accept="image/*" />
+            </label>
+
+            <div id="imagePreview" class="image-preview" data-i18n="noPhoto">Нет фотографии</div>
+
+            <div class="admin-actions">
+              <button class="primary-btn" type="submit" data-i18n="save">Сохранить</button>
+              <button id="resetForm" class="secondary-btn" type="button" data-i18n="clear">Очистить</button>
+            </div>
+            <p id="adminMessage" class="message"></p>
+          </form>
+        </div>
+
+        <section>
+          <div class="admin-list-head">
+            <h2 data-i18n="dishesOnSite">Блюда на сайте</h2>
+            <span id="dishCount" class="live-pill">0</span>
+          </div>
+          <div id="adminMenuList" class="admin-menu-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/auth.js"></script>
+    <script>requireAdmin();</script>
+    <script src="/i18n.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>

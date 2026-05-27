@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Панель официанта</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/menu?table=1">Resto QR</a>
+      <nav>
+        <a href="/menu?table=1" data-i18n="menu">Меню</a>
+        <a href="/qr.html" data-i18n="qrTables">QR столы</a>
+        <a href="/waiter.html" data-i18n="waiter">Официант</a>
+        <a href="/kitchen.html" data-i18n="kitchen">Кухня</a>
+        <a href="/admin.html" data-i18n="admin">Админ</a>
+        <button class="nav-button" type="button" onclick="logoutAdmin()">Выйти</button>
+      </nav>
+    </header>
+
+    <main class="kitchen-shell">
+      <section class="table-band">
+        <div>
+          <p class="eyebrow" data-i18n="checkTable">Проверка заказов</p>
+          <h1 data-i18n="waiter">Официант</h1>
+        </div>
+        <span class="live-pill">Live</span>
+      </section>
+      <section class="staff-section">
+        <div class="admin-list-head">
+          <h2 data-i18n="activeOrders">Активные заказы</h2>
+          <span id="activeCount" class="live-pill">0</span>
+        </div>
+        <div id="orders" class="orders-grid"></div>
+      </section>
+
+      <section class="staff-section">
+        <div class="admin-list-head">
+          <h2 data-i18n="history">История</h2>
+          <span id="historyCount" class="live-pill">0</span>
+        </div>
+        <div id="historyOrders" class="orders-grid compact-history"></div>
+      </section>
+    </main>
+
+    <script src="/auth.js"></script>
+    <script>requireAdmin();</script>
+    <script src="/i18n.js"></script>
+    <script src="/waiter.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR коды столов</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <a class="brand" href="/menu?table=1">Resto QR</a>
+      <nav>
+        <a href="/menu?table=1" data-i18n="menu">Меню</a>
+        <a href="/qr.html" data-i18n="qrTables">QR столы</a>
+        <a href="/waiter.html" data-i18n="waiter">Официант</a>
+        <a href="/kitchen.html" data-i18n="kitchen">Кухня</a>
+        <a href="/admin.html" data-i18n="admin">Админ</a>
+        <button class="nav-button" type="button" onclick="logoutAdmin()">Выйти</button>
+      </nav>
+    </header>
+
+    <main class="qr-shell">
+      <section class="table-band no-print">
+        <div>
+          <p class="eyebrow" data-i18n="print">Печать</p>
+          <h1 data-i18n="qrTitle">20 QR-кодов для столов</h1>
+        </div>
+        <button class="primary-btn compact" onclick="window.print()" data-i18n="print">Печать</button>
+      </section>
+      <section id="qrGrid" class="qr-grid"></section>
+    </main>
+
+    <script src="/auth.js"></script>
+    <script>requireAdmin();</script>
+    <script src="/i18n.js"></script>
+    <script src="/qr.js"></script>
+  </body>
+</html>
